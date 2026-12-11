@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="todo-app" aria-label="Todo List Application">
+    <header class="app-header">
+      <h1>My Todo List</h1>
+      <p class="subtitle">Stay organized, one task at a time.</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <label for="todo-input" class="sr-only">New task</label>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="What needs to be done?"
+        maxlength="160"
+        required
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <div class="controls" role="region" aria-label="Filter and summary">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <span id="items-left" class="items-left">0 items left</span>
+    </div>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above!</p>
+
+    <footer class="app-footer">
+      <button type="button" id="clear-completed" class="btn-clear">
+        Clear completed
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
